@@ -55,6 +55,9 @@ function App() {
   const [keyboardLayout, setKeyboardLayout] = useState(
     localStorage.getItem('keyboard') ?? 'default'
   )
+  const [isVibrationOn, setIsVibrationOn] = useState(
+    localStorage.getItem('vibration') !== 'off'
+  )
   const [successAlert, setSuccessAlert] = useState('')
   const [isRevealing, setIsRevealing] = useState(false)
   const [guesses, setGuesses] = useState<string[]>(() => {
@@ -90,6 +93,11 @@ function App() {
   const handleKeyboardLayout = (keyboardLayout: string) => {
     setKeyboardLayout(keyboardLayout)
     localStorage.setItem('keyboard', keyboardLayout)
+  }
+
+  const handleVibration = (isOn: boolean) => {
+    setIsVibrationOn(isOn)
+    localStorage.setItem('vibration', isOn ? 'on' : 'off')
   }
 
   useEffect(() => {
@@ -222,6 +230,7 @@ function App() {
         guesses={guesses}
         isRevealing={isRevealing}
         keyboardLayout={keyboardLayout}
+        isVibrationOn={isVibrationOn}
       />
       <InfoModal
         isOpen={isInfoModalOpen}
@@ -231,8 +240,10 @@ function App() {
         isOpen={isSettingsModalOpen}
         isDark={isDarkMode}
         keyboardLayout={keyboardLayout}
+        isVibrationOn={isVibrationOn}
         handleDarkMode={handleDarkMode}
         handleKeyboardLayout={handleKeyboardLayout}
+        handleVibration={handleVibration}
         handleClose={() => setIsSettingsModalOpen(false)}
       />
       <StatsModal

@@ -1,11 +1,19 @@
 import React from 'react'
-import { render, screen } from '@testing-library/react'
+import { fireEvent, render, screen } from '@testing-library/react'
 import App from './App'
-import { GAME_TITLE } from './constants/strings'
+import { GAME_TITLE, VIBRATION_TEXT } from './constants/strings'
 import { WORDS } from './constants/wordlist'
 import { VALID_GUESSES } from './constants/validGuesses'
 
 beforeEach(() => {
+  // missing in jsdom, used by modals
+  Object.defineProperty(window, 'IntersectionObserver', {
+    writable: true,
+    value: class {
+      observe() {}
+      disconnect() {}
+    },
+  })
   Object.defineProperty(window, 'matchMedia', {
     writable: true,
     value: jest.fn().mockImplementation((query) => ({
@@ -53,4 +61,39 @@ test('no repeated words in wordlist and validGuesses', () => {
   WORDS.forEach((word) => {
     expect(validGuesses).not.toContain(word)
   })
+})
+
+test('vibration is on by default and can be turned off', () => {
+  localStorage.removeItem('vibration')
+  const vibrate = jest.fn()
+  Object.defineProperty(navigator, 'vibrate', {
+    configurable: true,
+    value: vibrate,
+  })
+  const { container, unmount } = render(<App />)
+  const tapKey = () =>
+    fireEvent.click(screen.getByTestId('keyboard').querySelector('button')!)
+
+  tapKey()
+  expect(vibrate).toHaveBeenCalledTimes(1)
+
+  // info, stats, settings
+  fireEvent.click(container.querySelectorAll('svg')[2])
+  const toggle = screen.getByLabelText(VIBRATION_TEXT)
+  expect(toggle).toBeChecked()
+  fireEvent.click(toggle)
+  expect(toggle).not.toBeChecked()
+  expect(localStorage.getItem('vibration')).toBe('off')
+
+  tapKey()
+  expect(vibrate).toHaveBeenCalledTimes(1)
+
+  // the choice survives a restart
+  unmount()
+  render(<App />)
+  tapKey()
+  expect(vibrate).toHaveBeenCalledTimes(1)
+
+  localStorage.removeItem('vibration')
+  Reflect.deleteProperty(navigator, 'vibrate')
 })
