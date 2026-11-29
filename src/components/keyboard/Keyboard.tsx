@@ -11,6 +11,7 @@ type Props = {
   guesses: string[]
   isRevealing?: boolean
   keyboardLayout: string
+  isVibrationOn: boolean
 }
 
 export const Keyboard = ({
@@ -20,6 +21,7 @@ export const Keyboard = ({
   guesses,
   isRevealing,
   keyboardLayout,
+  isVibrationOn,
 }: Props) => {
   const charStatuses = getStatuses(guesses)
 
@@ -42,6 +44,7 @@ export const Keyboard = ({
       onClick={onClick}
       status={charStatuses[key]}
       isRevealing={isRevealing}
+      isVibrationOn={isVibrationOn}
     />
   )
 
@@ -77,12 +80,22 @@ export const Keyboard = ({
   }, [onEnter, onDelete, onChar])
 
   const backspace = (
-    <Key width={84} value="DELETE" onClick={onClick}>
+    <Key
+      width={84}
+      value="DELETE"
+      onClick={onClick}
+      isVibrationOn={isVibrationOn}
+    >
       <BackspaceIcon className="h-6 w-6" />
     </Key>
   )
   const enter = (
-    <Key width={84} value="ENTER" onClick={onClick}>
+    <Key
+      width={84}
+      value="ENTER"
+      onClick={onClick}
+      isVibrationOn={isVibrationOn}
+    >
       <SearchIcon className="h-6 w-6" />
     </Key>
   )

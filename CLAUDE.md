@@ -45,6 +45,7 @@ All game logic lives in `src/App.tsx` (a single stateful component). There is no
 **Settings persisted to localStorage:**
 - `theme` (`dark` | `light`)
 - `keyboard` — keyboard layout (`default` or alternate)
+- `vibration` — key haptics (`on` | `off`, on by default)
 
 **Deployment:** The production build is committed to `/docs` and served via GitHub Pages. Run `npm run pack` to rebuild it.
 
