@@ -32,6 +32,7 @@ import {
   loadGameStateFromLocalStorage,
   saveGameStateToLocalStorage,
 } from './lib/localStorage'
+import { useWakeLock } from './hooks/useWakeLock'
 
 import './App.css'
 
@@ -73,6 +74,8 @@ function App() {
   })
 
   const [stats, setStats] = useState(() => loadStats())
+
+  useWakeLock(!isGameWon && !isGameLost)
 
   useEffect(() => {
     if (isDarkMode) {
