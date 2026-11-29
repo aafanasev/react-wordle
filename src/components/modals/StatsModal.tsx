@@ -6,7 +6,8 @@ import { X_URL } from '../../constants/settings'
 import { postStatusToX, shareStatus, copyStatus } from '../../lib/share'
 import { tomorrow } from '../../lib/words'
 import { BaseModal } from './BaseModal'
-import { GlobeIcon, ShareIcon, DuplicateIcon } from '@heroicons/react/outline'
+import { XIcon } from '../icons/XIcon'
+import { ShareIcon, DuplicateIcon } from '@heroicons/react/outline'
 import {
   STATISTICS_TITLE,
   GUESS_DISTRIBUTION_TEXT,
@@ -79,37 +80,42 @@ export const StatsModal = ({
                 #буордулу
               </a>
             </p>
-            <button
-              type="button"
-              className="mt-2 w-full rounded-md border border-transparent shadow-sm px-4 py-2 inline-flex items-center text-base font-medium text-white focus:outline-none focus:ring-2 focus:ring-offset-2 sm:text-sm bg-sky-600 hover:bg-sky-700 focus:ring-sky-500"
-              onClick={() => {
-                postStatusToX(guesses, isGameLost)
-              }}
-            >
-              <GlobeIcon className="h-5 w-5 mr-2" />
-              {X_TEXT}
-            </button>
-            <button
-              type="button"
-              className="mt-2 w-full rounded-md border border-transparent shadow-sm px-4 py-2 inline-flex items-center text-base font-medium text-white focus:outline-none focus:ring-2 focus:ring-offset-2 sm:text-sm bg-indigo-600 hover:bg-indigo-700 focus:ring-indigo-500"
-              onClick={() => {
-                shareStatus(guesses, isGameLost)
-              }}
-            >
-              <ShareIcon className="h-5 w-5 mr-2" />
-              {SHARE_TEXT}
-            </button>
-            <button
-              type="button"
-              className="mt-2 w-full rounded-md border border-transparent shadow-sm px-4 py-2 inline-flex items-center text-base font-medium text-white focus:outline-none focus:ring-2 focus:ring-offset-2 sm:text-sm bg-green-600 hover:bg-green-700 focus:ring-green-500"
-              onClick={() => {
-                copyStatus(guesses, isGameLost)
-                handleCopy()
-              }}
-            >
-              <DuplicateIcon className="h-5 w-5 mr-2" />
-              {COPY_TEXT}
-            </button>
+            <div className="mt-2 flex space-x-2">
+              <button
+                type="button"
+                aria-label={X_TEXT}
+                title={X_TEXT}
+                className="flex-1 rounded-md border border-transparent shadow-sm py-2 inline-flex items-center justify-center text-white focus:outline-none focus:ring-2 focus:ring-offset-2 bg-sky-600 hover:bg-sky-700 focus:ring-sky-500"
+                onClick={() => {
+                  postStatusToX(guesses, isGameLost)
+                }}
+              >
+                <XIcon className="h-5 w-5" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                aria-label={SHARE_TEXT}
+                title={SHARE_TEXT}
+                className="flex-1 rounded-md border border-transparent shadow-sm py-2 inline-flex items-center justify-center text-white focus:outline-none focus:ring-2 focus:ring-offset-2 bg-indigo-600 hover:bg-indigo-700 focus:ring-indigo-500"
+                onClick={() => {
+                  shareStatus(guesses, isGameLost)
+                }}
+              >
+                <ShareIcon className="h-5 w-5" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                aria-label={COPY_TEXT}
+                title={COPY_TEXT}
+                className="flex-1 rounded-md border border-transparent shadow-sm py-2 inline-flex items-center justify-center text-white focus:outline-none focus:ring-2 focus:ring-offset-2 bg-green-600 hover:bg-green-700 focus:ring-green-500"
+                onClick={() => {
+                  copyStatus(guesses, isGameLost)
+                  handleCopy()
+                }}
+              >
+                <DuplicateIcon className="h-5 w-5" aria-hidden="true" />
+              </button>
+            </div>
           </div>
         </div>
       )}
