@@ -30,16 +30,15 @@ export const Key = ({
   const withSwitch = isVibrationOn && hasSwitchHaptics()
 
   const classes = classnames(
-    'flex items-center justify-center rounded text-xs font-bold cursor-pointer select-none dark:text-white',
-    withSwitch ? 'w-full h-full' : 'mx-0.5',
+    'flex items-center justify-center w-full h-full rounded text-xs font-bold cursor-pointer select-none dark:text-white',
     {
       'transition ease-in-out': isRevealing,
-      'bg-slate-200 dark:bg-slate-600 hover:bg-slate-300 active:bg-slate-400 group-active:bg-slate-400':
+      'bg-slate-200 dark:bg-slate-600 hover:bg-slate-300 group-active:bg-slate-400':
         !status,
       'bg-slate-400 dark:bg-slate-800 text-white': status === 'absent',
-      'bg-green-500 hover:bg-green-600 active:bg-green-700 group-active:bg-green-700 text-white':
+      'bg-green-500 hover:bg-green-600 group-active:bg-green-700 text-white':
         status === 'correct',
-      'bg-yellow-500 hover:bg-yellow-600 active:bg-yellow-700 group-active:bg-yellow-700 text-white':
+      'bg-yellow-500 hover:bg-yellow-600 group-active:bg-yellow-700 text-white':
         status === 'present',
     }
   )
@@ -48,7 +47,6 @@ export const Key = ({
 
   const styles = {
     transitionDelay: isRevealing ? `${keyDelayMs}ms` : 'unset',
-    ...(withSwitch ? {} : size),
   }
 
   const handleClick: React.MouseEventHandler<HTMLElement> = (event) => {
@@ -59,21 +57,29 @@ export const Key = ({
     event.currentTarget.blur()
   }
 
-  const button = (
-    <button style={styles} className={classes} onClick={handleClick}>
+  const face = (
+    <span style={styles} className={classes}>
       {children || value}
-    </button>
+    </span>
   )
 
+  // the root is larger than the visible key: .keyboard-row pads it to fill the
+  // gaps between keys, so it has to be the one receiving taps
   if (!withSwitch) {
-    return button
+    return (
+      <button style={size} className="group" onClick={handleClick}>
+        {face}
+      </button>
+    )
   }
 
   // an invisible switch label covers the button to get haptics on iOS; the
   // button stays reachable for assistive technologies
   return (
-    <div style={size} className="group relative mx-0.5">
-      {button}
+    <div style={size} className="group relative">
+      <button className="block w-full h-full" onClick={handleClick}>
+        {face}
+      </button>
       <label
         aria-hidden="true"
         className="absolute inset-0 cursor-pointer select-none touch-manipulation"

@@ -18,6 +18,36 @@ body,
   height: 100%;
 }
 
+/* Keys are padded instead of spaced out with margins, so that a tap in a gap or
+   right next to the keyboard still hits the nearest key. content-box keeps the
+   padding out of the size that flexbox shrinks on narrow screens. The vertical
+   8px must not exceed the bottom padding of .safe-area-inset, or the page starts
+   to scroll. */
+.keyboard {
+  margin: -8px 0;
+}
+
+.keyboard-row > * {
+  box-sizing: content-box;
+  padding: 2px;
+}
+
+.keyboard-row > :first-child {
+  padding-left: 6px;
+}
+
+.keyboard-row > :last-child {
+  padding-right: 6px;
+}
+
+.keyboard-row:first-child > * {
+  padding-top: 8px;
+}
+
+.keyboard-row:last-child > * {
+  padding-bottom: 8px;
+}
+
 .cell-fill-animation {
   animation: onTypeCell linear;
   animation-duration: 0.35s;
