@@ -100,8 +100,7 @@ export const Keyboard = ({
     </Key>
   )
 
-  const lastRowCls = 'flex justify-center mx-1 md:mx-0'
-  const rowCls = lastRowCls + ' mb-1'
+  const rowCls = 'keyboard-row flex justify-center'
   const rows = [
     <div className={rowCls} key="row-1">
       {['Й', 'У', 'К', 'Н', 'Г', 'Х', 'Һ', 'Ө', 'Ҕ', 'Ү'].map(createKey)}
@@ -115,7 +114,7 @@ export const Keyboard = ({
       </div>
     )
     rows.push(
-      <div className={lastRowCls} key="row-3">
+      <div className={rowCls} key="row-3">
         {backspace}
         {['Ч', 'С', 'М', 'И', 'Т', 'Ь'].map(createKey)}
         {enter}
@@ -129,12 +128,16 @@ export const Keyboard = ({
       </div>
     )
     rows.push(
-      <div className={lastRowCls} key="row-3">
+      <div className={rowCls} key="row-3">
         {['Ч', 'С', 'М', 'И', 'Т', 'Ь', 'Б', 'Ҥ'].map(createKey)}
         {enter}
       </div>
     )
   }
 
-  return <div data-testid="keyboard">{rows.map((row, _) => row)}</div>
+  return (
+    <div className="keyboard" data-testid="keyboard">
+      {rows.map((row, _) => row)}
+    </div>
+  )
 }
